@@ -1,0 +1,159 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #1a1a2e;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  color: #e8e8f0;
+}
+
+.card {
+  background: #16213e;
+  padding: 2rem;
+  border-radius: 16px;
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.4);
+  text-align: center;
+  width: min(90vw, 360px);
+}
+
+h1 {
+  font-size: 1.6rem;
+  margin-bottom: 1.2rem;
+  letter-spacing: 0.02em;
+}
+
+.mode-toggle {
+  display: inline-flex;
+  background: #0f3460;
+  border-radius: 10px;
+  padding: 4px;
+  margin-bottom: 1.2rem;
+}
+
+.mode-btn {
+  border: none;
+  background: transparent;
+  color: #9aa3c0;
+  padding: 0.5rem 1rem;
+  font-size: 0.9rem;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s;
+}
+
+.mode-btn.active {
+  background: #e94560;
+  color: #fff;
+}
+
+.scoreboard {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  background: #0f3460;
+  border-radius: 10px;
+  padding: 0.6rem;
+  margin-bottom: 1.2rem;
+}
+
+.scoreboard[hidden] {
+  display: none;
+}
+
+.score {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.score-label {
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #9aa3c0;
+}
+
+.score-value {
+  font-size: 1.4rem;
+  font-weight: 700;
+}
+
+.difficulty-toggle[hidden] {
+  display: none;
+}
+
+.status {
+  font-size: 1.1rem;
+  font-weight: 600;
+  margin-bottom: 1.2rem;
+  min-height: 1.4em;
+}
+
+.board {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin-bottom: 1.2rem;
+}
+
+.cell {
+  aspect-ratio: 1;
+  border: none;
+  border-radius: 10px;
+  background: #0f3460;
+  font-size: 2.6rem;
+  font-weight: 700;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.15s, transform 0.05s;
+}
+
+.cell:hover:not(:disabled):empty {
+  background: #1b4b8a;
+}
+
+.cell:active:not(:disabled) {
+  transform: scale(0.96);
+}
+
+.cell.x {
+  color: #4dd2ff;
+}
+
+.cell.o {
+  color: #ffcc4d;
+}
+
+.cell.win {
+  background: #e94560;
+  color: #fff;
+}
+
+.board.locked .cell:empty {
+  cursor: default;
+}
+
+.reset {
+  border: none;
+  background: #0f3460;
+  color: #e8e8f0;
+  padding: 0.6rem 1.6rem;
+  font-size: 0.95rem;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+
+.reset:hover {
+  background: #1b4b8a;
+}
